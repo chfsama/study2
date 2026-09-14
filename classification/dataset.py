@@ -112,29 +112,61 @@ class BrainTumorDataset(Dataset):
         return torch.FloatTensor(class_weights)
 
 
-def get_transforms(split='train', img_size=224):
+def get_transforms(split='train', img_size=224, aug_level='standard'):
     """
     Get data transforms for training or testing.
 
     Args:
         split: 'train' or 'test'
         img_size: Target image size
+        aug_level: Data augmentation strength for training:
+            - 'medical': 医学专用增强，翻转+旋转+轻微亮度/对比度（MRI 灰度图，无饱和度扰动）
+            - 'standard': flip + rotation + color jitter (default)
+            - 'strong': additional affine, perspective, stronger jitter, random erasing
 
     Returns:
         torchvision.transforms.Compose object
     """
     if split == 'train':
-        return transforms.Compose([
+        base_transforms = [
             transforms.Resize((img_size, img_size)),
             transforms.RandomHorizontalFlip(p=0.5),
             transforms.RandomRotation(degrees=15),
-            transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
+        ]
+
+        if aug_level == 'strong':
+            # 更强增强：仿射（平移/缩放）+ 透视 + 更强颜色扰动
+            base_transforms += [
+                transforms.RandomAffine(
+                    degrees=10, translate=(0.1, 0.1), scale=(0.9, 1.1)
+                ),
+                transforms.RandomPerspective(distortion_scale=0.15, p=0.3),
+                transforms.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.2),
+            ]
+        elif aug_level == 'medical':
+            # 医学专用：MRI 为灰度图，饱和度/色相扰动无意义；
+            # 亮度/对比度差异真实存在但幅度应克制（0.1）
+            base_transforms += [
+                transforms.ColorJitter(brightness=0.1, contrast=0.1),
+            ]
+        else:
+            base_transforms += [
+                transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
+            ]
+
+        base_transforms += [
             transforms.ToTensor(),
             transforms.Normalize(
                 mean=[0.485, 0.456, 0.406],  # ImageNet statistics
                 std=[0.229, 0.224, 0.225]
             ),
-        ])
+        ]
+
+        if aug_level == 'strong':
+            # 随机擦除：在归一化之后应用，增强模型对局部遮挡的鲁棒性
+            base_transforms.append(transforms.RandomErasing(p=0.25, scale=(0.02, 0.1)))
+
+        return transforms.Compose(base_transforms)
     else:
         return transforms.Compose([
             transforms.Resize((img_size, img_size)),

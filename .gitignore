@@ -64,3 +64,11 @@ segmentation_task/train/*/
 # Temporary files
 tmp/
 temp/
+
+# Deployment binaries (large, rebuildable via _export_onnx_exe.py)
+*.onnx
+*.onnx.data
+
+# Local-only materials (not distributed)
+/参考文献/
+/*.docx

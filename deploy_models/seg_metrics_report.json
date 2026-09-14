@@ -1,0 +1,26 @@
+{
+  "model": "lite",
+  "desc": "UNet-Lite32 FP16 (0.8523, 4.32M, 蒸馏轻量化)",
+  "num_images": 860,
+  "batch_aggregate": {
+    "dice": 0.8523274860009618,
+    "iou": 0.7625719187530812,
+    "hd": 14.156703852991885,
+    "pixel_accuracy": 0.9954139104769815,
+    "sensitivity": 0.8494749039715067,
+    "specificity": 0.9982494009594477
+  },
+  "per_image_mean": {
+    "dice": 0.8241561209707622,
+    "iou": 0.7499179873912027,
+    "pixel_accuracy": 0.9954139104769815,
+    "sensitivity": 0.8471500142715923,
+    "specificity": 0.9982464134932301
+  },
+  "image_level": {
+    "gt_tumor_images": 860,
+    "tumor_detection_rate": 0.9686046511627907,
+    "gt_normal_images": 0,
+    "false_positive_rate_img": 0.0
+  }
+}

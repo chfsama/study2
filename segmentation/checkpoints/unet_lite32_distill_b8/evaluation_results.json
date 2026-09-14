@@ -1,0 +1,50 @@
+{
+  "model": "unet_lite32",
+  "params_m": 4.32,
+  "student_features": [
+    32,
+    64,
+    128,
+    256,
+    512
+  ],
+  "init": "teacher_width_inherit",
+  "initial_test_dice": null,
+  "distill_alpha": 0.65,
+  "teacher": {
+    "model": "unet",
+    "params_m": 17.26,
+    "test_dice": 0.8632535178352285,
+    "test_iou": 0.7722542525993453,
+    "test_hd": 14.863899994167785
+  },
+  "best_epoch": 96,
+  "test_dice": 0.8574304172286281,
+  "test_iou": 0.7646114354332288,
+  "test_hd": 14.174031246996783,
+  "config": {
+    "root_dir": "C:\\Users\\25166\\Desktop\\\u6bd5\u4e1a\u8bbe\u8ba1",
+    "batch_size": 8,
+    "img_size": 224,
+    "num_workers": 4,
+    "num_epochs": 98,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "use_amp": true,
+    "eval_interval": 2,
+    "early_stop_patience": 15,
+    "distill_alpha": 0.65,
+    "inherit_teacher": true,
+    "features": [
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "seed": 42,
+    "save_dir": "C:\\Users\\25166\\Desktop\\\u6bd5\u4e1a\u8bbe\u8ba1\\segmentation\\checkpoints\\unet_lite32_distill_b8",
+    "resume": true,
+    "smoke": false
+  }
+}

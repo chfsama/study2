@@ -1,0 +1,28 @@
+{
+  "test_loss": 0.0934342582731746,
+  "test_dice": 0.8398013701295266,
+  "test_iou": 0.7461995944056922,
+  "test_hd": 17.97807296448281,
+  "best_test_dice": 0.8398013701295266,
+  "config": {
+    "root_dir": ".",
+    "save_dir": "./segmentation/checkpoints/unet_bce_dice_focal_b4",
+    "model_name": "unet",
+    "batch_size": 4,
+    "img_size": 224,
+    "num_epochs": 50,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "optimizer": "adam",
+    "num_workers": 2,
+    "bce_weight": 0.3,
+    "dice_weight": 0.5,
+    "loss_type": "bce_dice_focal",
+    "focal_alpha": 0.25,
+    "focal_gamma": 2.0,
+    "focal_weight": 0.2,
+    "use_amp": true,
+    "eval_interval": 2,
+    "early_stop_patience": 15
+  }
+}

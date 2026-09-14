@@ -42,9 +42,9 @@ def plot_training_curves_comparison():
     
     # Load histories from three checkpoints
     checkpoint_dirs = {
-        'Custom CNN': './checkpoints_custom_cnn',
-        'ResNet18': './checkpoints_resnet18',
-        'EfficientNet-B0': './checkpoints_efficientnet_b0'
+        'Custom CNN': './classification/checkpoints/custom_cnn',
+        'ResNet18': './classification/checkpoints/resnet18',
+        'EfficientNet-B0': './classification/checkpoints/efficientnet_b0'
     }
     
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
@@ -144,9 +144,9 @@ def plot_confusion_matrices_comparison():
     
     # Define model names and their checkpoint directories
     models = {
-        'Custom CNN': './checkpoints_custom_cnn',
-        'ResNet18': './checkpoints_resnet18',
-        'EfficientNet-B0': './checkpoints_efficientnet_b0'
+        'Custom CNN': './classification/checkpoints/custom_cnn',
+        'ResNet18': './classification/checkpoints/resnet18',
+        'EfficientNet-B0': './classification/checkpoints/efficientnet_b0'
     }
     
     class_names = ['glioma', 'meningioma', 'pituitary', 'no_tumor']

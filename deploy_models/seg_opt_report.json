@@ -1,0 +1,68 @@
+{
+  "baseline_dice": 0.8579159381485075,
+  "best": {
+    "config": "UNet+UNet-DS+AttUNet",
+    "models": "UNet+UNet-DS+AttUNet",
+    "tta": false,
+    "keep_largest": false,
+    "dice": 0.861931480075417,
+    "iou": 0.7791144675540894,
+    "hd": 12.907891475108848
+  },
+  "results": [
+    {
+      "config": "UNet",
+      "models": "UNet",
+      "tta": false,
+      "keep_largest": false,
+      "dice": 0.8579159381485075,
+      "iou": 0.7700165435398506,
+      "hd": 14.902819970052384
+    },
+    {
+      "config": "UNet + TTA",
+      "models": "UNet",
+      "tta": true,
+      "keep_largest": false,
+      "dice": 0.8605234249879865,
+      "iou": 0.7753407393090236,
+      "hd": 14.203220516387354
+    },
+    {
+      "config": "UNet+UNet-DS",
+      "models": "UNet+UNet-DS",
+      "tta": false,
+      "keep_largest": false,
+      "dice": 0.8595121574403962,
+      "iou": 0.7760157781295929,
+      "hd": 13.22895361736666
+    },
+    {
+      "config": "UNet+UNet-DS+AttUNet",
+      "models": "UNet+UNet-DS+AttUNet",
+      "tta": false,
+      "keep_largest": false,
+      "dice": 0.861931480075417,
+      "iou": 0.7791144675540894,
+      "hd": 12.907891475108848
+    },
+    {
+      "config": "UNet+UNet-DS+AttUNet + TTA",
+      "models": "UNet+UNet-DS+AttUNet",
+      "tta": true,
+      "keep_largest": false,
+      "dice": 0.8609742377687399,
+      "iou": 0.7790144456478127,
+      "hd": 12.602823292469958
+    },
+    {
+      "config": "UNet+UNet-DS+AttUNet + TTA + 最大连通域",
+      "models": "UNet+UNet-DS+AttUNet",
+      "tta": true,
+      "keep_largest": true,
+      "dice": 0.857924589984336,
+      "iou": 0.7743240375981865,
+      "hd": 12.03671165255504
+    }
+  ]
+}
